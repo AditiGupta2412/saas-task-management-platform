@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Mail, Lock, LogIn, UserPlus, User } from 'lucide-react';
+import { Mail, Lock, LogIn, UserPlus, User, Shield } from 'lucide-react';
 import API from '../services/api';
 
 const Register = () => {
@@ -12,12 +12,14 @@ const Register = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        console.log('Submitting registration:', { name, email, role });
         try {
             const { data } = await API.post('/auth/register', { name, email, password, role });
             localStorage.setItem('userInfo', JSON.stringify(data));
             navigate('/');
         } catch (err) {
-            alert(err.response?.data?.message || 'Registration failed');
+            console.error('Registration Error:', err);
+            alert(err.response?.data?.message || 'Registration failed. Check connection.');
         }
     };
 
